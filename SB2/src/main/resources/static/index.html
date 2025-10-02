@@ -1,0 +1,158 @@
+<!-- src/main/resources/static/index.html -->
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Футбол · Панель модератора</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<header class="wrap header">
+    <div class="brand">
+        <h1>Футбол</h1><span class="muted">Панель модератора</span>
+    </div>
+    <nav class="tabs">
+        <a href="#news" class="tab">Новини</a>
+        <a href="#matches" class="tab">Матчі</a>
+        <a href="#forum" class="tab">Форум</a>
+    </nav>
+</header>
+
+<main class="wrap">
+    <!-- NEWS -->
+    <section id="news" class="panel">
+        <h2>Новини</h2>
+        <div class="grid">
+            <form action="javascript:;" class="card api-form" data-section="news" data-method="POST" data-path="/api/news">
+                <h3>Створити</h3>
+                <label>Заголовок <input name="title" required></label>
+                <label>Текст <textarea name="content" required></textarea></label>
+                <button type="submit" class="btn full">Створити (POST)</button>
+            </form>
+
+            <form action="javascript:;" class="card api-form" data-section="news" data-method="PUT" data-path-template="/api/news/{id}">
+                <h3>Оновити</h3>
+                <label>ID <input name="id" required></label>
+                <label>Заголовок <input name="title" required></label>
+                <label>Текст <textarea name="content" required></textarea></label>
+                <button type="submit" class="btn full">Оновити (PUT)</button>
+            </form>
+
+            <form action="javascript:;" class="card api-form" data-section="news" data-method="DELETE" data-path-template="/api/news/{id}">
+                <h3>Видалити</h3>
+                <label>ID <input name="id" required></label>
+                <button type="submit" class="btn danger full">Видалити (DELETE)</button>
+            </form>
+
+            <form action="javascript:;" class="card api-form" data-section="news" data-method="POST" data-path-template="/api/news/{id}/like">
+                <h3>Лайк</h3>
+                <label>ID <input name="id" required></label>
+                <button type="submit" class="btn full">Лайк (POST)</button>
+            </form>
+        </div>
+
+        <div class="bar">
+            <button class="btn ghost" data-refresh="news">Оновити список</button>
+            <span class="status" id="status-news"></span>
+        </div>
+        <!-- ЄДИНИЙ чорний блок для секції "Новини" -->
+        <pre id="console-news" class="jsonbox" aria-label="Консоль: Новини"></pre>
+    </section>
+
+    <!-- MATCHES -->
+    <section id="matches" class="panel">
+        <h2>Матчі</h2>
+        <div class="grid">
+            <form action="javascript:;" class="card api-form" data-section="matches" data-method="POST" data-path="/api/matches">
+                <h3>Створити</h3>
+                <label>Home Team <input name="homeTeam" list="teams" required></label>
+                <label>Away Team <input name="awayTeam" list="teams" required></label>
+                <label>Kickoff (ISO) <input name="kickoffAt" placeholder="2025-10-05T19:30:00" required></label>
+                <button type="submit" class="btn full">Створити (POST)</button>
+            </form>
+
+            <form action="javascript:;" class="card api-form" data-section="matches" data-method="PATCH" data-path-template="/api/matches/{id}/score">
+                <h3>Оновити рахунок</h3>
+                <label>ID <input name="id" required></label>
+                <label>homeScore <input name="homeScore" type="number" min="0"></label>
+                <label>awayScore <input name="awayScore" type="number" min="0"></label>
+                <button type="submit" class="btn full">Оновити (PATCH)</button>
+            </form>
+
+            <form action="javascript:;" class="card api-form" data-section="matches" data-method="DELETE" data-path-template="/api/matches/{id}">
+                <h3>Видалити</h3>
+                <label>ID <input name="id" required></label>
+                <button type="submit" class="btn danger full">Видалити (DELETE)</button>
+            </form>
+
+            <form action="javascript:;" class="card api-form" data-section="matches" data-method="GET" data-path="/api/matches/teams/info" data-query="name">
+                <h3>Зовнішній API</h3>
+                <label>Команда (Wiki) <input name="name" list="teamsWiki" placeholder="Dynamo_Kyiv" required></label>
+                <button type="submit" class="btn full">Отримати (GET)</button>
+            </form>
+        </div>
+
+        <div class="bar">
+            <button class="btn ghost" data-refresh="matches">Оновити список</button>
+            <span class="status" id="status-matches"></span>
+        </div>
+        <!-- ЄДИНИЙ чорний блок для секції "Матчі" -->
+        <pre id="console-matches" class="jsonbox" aria-label="Консоль: Матчі"></pre>
+    </section>
+
+    <!-- FORUM -->
+    <section id="forum" class="panel">
+        <h2>Форум</h2>
+        <div class="grid">
+            <form action="javascript:;" class="card api-form" data-section="forum" data-method="POST" data-path="/api/forum/topics">
+                <h3>Створити тему</h3>
+                <label>Заголовок <input name="title" required></label>
+                <label>Автор <input name="author" required></label>
+                <button type="submit" class="btn full">Створити (POST)</button>
+            </form>
+
+            <form action="javascript:;" class="card api-form" data-section="forum" data-method="POST" data-path-template="/api/forum/topics/{topicId}/posts">
+                <h3>Додати пост</h3>
+                <label>Topic ID <input name="topicId" required></label>
+                <label>Автор <input name="author" required></label>
+                <label>Текст <textarea name="text" required></textarea></label>
+                <button type="submit" class="btn full">Додати (POST)</button>
+            </form>
+
+            <form action="javascript:;" class="card api-form" data-section="forum" data-method="DELETE" data-path-template="/api/forum/topics/{id}">
+                <h3>Видалити тему</h3>
+                <label>ID <input name="id" required></label>
+                <button type="submit" class="btn danger full">Видалити (DELETE)</button>
+            </form>
+        </div>
+
+        <div class="bar">
+            <button class="btn ghost" data-refresh="forum">Оновити теми</button>
+            <span class="status" id="status-forum"></span>
+        </div>
+        <!-- ЄДИНИЙ чорний блок для секції "Форум" -->
+        <pre id="console-forum" class="jsonbox" aria-label="Консоль: Форум"></pre>
+    </section>
+</main>
+
+<footer class="wrap footer"><small>© Football Admin · coursework</small></footer>
+
+<!-- підказки (без JS) -->
+<datalist id="teams">
+    <option>Dynamo Kyiv</option><option>Shakhtar Donetsk</option><option>Zorya Luhansk</option>
+    <option>SC Dnipro-1</option><option>Metalist Kharkiv</option><option>Chornomorets Odesa</option>
+    <option>Vorskla Poltava</option><option>Kolos Kovalivka</option><option>Rukh Lviv</option>
+    <option>Oleksandriya</option><option>Kryvbas Kryvyi Rih</option>
+</datalist>
+
+<datalist id="teamsWiki">
+    <option>Dynamo_Kyiv</option><option>FC_Shakhtar_Donetsk</option><option>FC_Zorya_Luhansk</option>
+    <option>SC_Dnipro-1</option><option>FC_Metalist_Kharkiv</option><option>FC_Chornomorets_Odesa</option>
+    <option>FC_Vorskla_Poltava</option><option>FC_Kolos_Kovalivka</option><option>FC_Rukh_Lviv</option>
+    <option>FC_Oleksandriya</option><option>FC_Kryvbas_Kryvyi_Rih</option>
+</datalist>
+
+<script defer src="/js/app.js"></script>
+</body>
+</html>

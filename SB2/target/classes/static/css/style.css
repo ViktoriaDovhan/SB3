@@ -1,0 +1,186 @@
+/* src/main/resources/static/css/style.css */
+:root {
+    --w: 1100px;
+    --g: 16px;
+    --r: 10px;
+    --c: #0a58ca;
+    --bd: #e6e6e6;
+    --bg: #f7f7f9
+}
+
+* {
+    box-sizing: border-box
+}
+
+html, body {
+    margin: 0
+}
+
+body {
+    font: 16px/1.55 system-ui, Segoe UI, Arial, sans-serif;
+    color: #1c1c1c;
+    background: var(--bg)
+}
+
+.wrap {
+    max-width: var(--w);
+    margin: 0 auto;
+    padding: 0 var(--g)
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--bd);
+    z-index: 10
+}
+
+.brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 14px 0
+}
+
+.brand h1 {
+    font-size: 20px;
+    margin: 0
+}
+
+.muted {
+    color: #6b6b6b
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 0 12px
+}
+
+.tab {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid var(--bd);
+    border-radius: 999px;
+    text-decoration: none;
+    color: #222;
+    background: #fff
+}
+
+.tab:hover {
+    border-color: #ccc
+}
+
+.panel {
+    padding: 20px 0
+}
+
+h2 {
+    margin: 0 0 12px
+}
+
+/* Рівномірна сітка і висота карток */
+.grid {
+    display: grid;
+    gap: var(--g);
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    align-items: stretch;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--bd);
+    border-radius: var(--r);
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+    grid-auto-rows: min-content;
+    height: 100%;
+}
+
+.card h3 {
+    margin: 0 0 4px;
+    font-size: 16px
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px
+}
+
+input, textarea, button {
+    font: inherit
+}
+
+input, textarea {
+    padding: 10px;
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    background: #fff
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical
+}
+
+/* Кнопки одного розміру */
+.btn {
+    padding: 12px;
+    border: 1px solid var(--c);
+    background: var(--c);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer
+}
+
+.btn:hover {
+    opacity: .95
+}
+
+.btn.ghost {
+    background: #fff;
+    color: #222;
+    border: 1px solid var(--bd)
+}
+
+.btn.danger {
+    border-color: #c62828;
+    background: #c62828
+}
+
+.btn.full {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0
+}
+
+.status {
+    color: #4b5563
+}
+
+.jsonbox {
+    background: #111;
+    color: #0f0;
+    padding: 12px;
+    border-radius: 10px;
+    overflow: auto;
+    min-height: 120px;
+    border: 1px solid #000
+}
+
+.footer {
+    padding: 24px 0 48px;
+    color: #6b6b6b
+}
